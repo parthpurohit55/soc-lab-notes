@@ -13,12 +13,4 @@
   - Finding hidden files with ls -la
   - Using file ./* to find which file contains readable text
   - Searching nested folders with find or ls -R# Day 2: Linux navigation
-## Commands learned
--pwd:
--ls and ls -la:
-cd, cd .., cd ~:
-cat:
-mkdir:
-## Bandit progress
--Levels completed: 0 to 5
-_Techniques Learnt:
+
