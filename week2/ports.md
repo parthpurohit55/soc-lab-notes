@@ -1,20 +1,20 @@
-# Week 2: Ports reference
+## Day 7: Review and live connections
 
-## Concepts
-- IP address: identifies a device on a network
-- Port: identifies a service on that device
-- TCP: reliable, ordered delivery, starts with a three-way handshake (SYN, SYN-ACK, ACK)
+### What I reviewed
+- Ports 22, 53, 80, 443, 445 and 3389, and what each carries
+- TCP three-way handshake: SYN, SYN-ACK, ACK
 
-## Common ports
-- 22 (SSH): encrypted remote login
-- 53 (DNS): name to IP lookups
-- 80 (HTTP): unencrypted web
-- 443 (HTTPS): encrypted web
-- 445 (SMB): Windows file sharing, a ransomware target
-- 3389 (RDP): Windows remote desktop, a common attack target
+### Listening TCP ports (ss -tln)
+- Port 53 (DNS) on 10.255.255.254: WSL virtual network resolver
+- Port 53 (DNS) on 127.0.0.54: local systemd resolver
+- Port 53 (DNS) on 127.0.0.53: systemd-resolved stub on the loopback interface
+- Assessment: all three are DNS on local or WSL-internal addresses. Nothing is exposed to the wider network.
 
-## Live connections on my machine
-- Remote port 443 (HTTPS): a browser or app connected to a secure website
-- Remote port 53 (DNS): a lookup to a DNS resolver for a domain name
-- Local port XXXXX: a temporary high port my system used for a reply, for example to my browser
+### Active connections (ss -tn)
+- (Run ss -tn and write the remote port and purpose for two or three ESTAB lines)
 
+### Note on Unix and vsock sockets
+- The earlier ss output listed Unix sockets (u_str, u_dgr) and vsock connections (v_str). These are local system connections between services, the Windows host and WSL, not network ports, so I focused on TCP for the port analysis.
+
+### Still unsure about
+- Whether the vsock connections to port 50000 and 1804419xxx are normal WSL plumbing. I believe they are, but I'll confirm when I next review.
