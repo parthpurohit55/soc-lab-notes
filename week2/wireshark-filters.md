@@ -33,7 +33,4 @@
 - What I saw: [number of attempts, and the destination ports]
 - Why it matters: a burst of these to many ports is a sign of a port scan
 
-## What I noticed
-1. [One observation, such as the most common protocol in the capture]
-2. [One observation, such as a service that talked to many servers]
-3. [One observation, such as a DNS query for a domain I didn't expect, or "nothing unusual"]
+
